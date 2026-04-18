@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bright Up Q&Aアーカイブ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --border: #e8e6e1;
+  --text: #1a1a1a;
+  --text-sub: #6b6b6b;
+  --text-muted: #9a9a9a;
+  --accent: #1c2c44;
+
+  --cat-pricing: #c97b4f;
+  --cat-sales: #8a6da3;
+  --cat-traffic: #5a8ca8;
+  --cat-mindset: #c68097;
+  --cat-ops: #7a7a70;
+  --cat-brand: #a84848;
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.header {
+  margin-bottom: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-mark {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 12px;
+  letter-spacing: 0.02em;
+}
+
+.subtitle {
+  color: var(--text-sub);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.search-box {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 16px 14px 44px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  transition: border-color 0.2s;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.filter-chip {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--text-sub);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-chip:hover { border-color: var(--text-sub); }
+
+.filter-chip.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.results-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.card:hover { border-color: #c4c0b8; }
+
+.card-header {
+  padding: 20px 24px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.card-head-left { flex: 1; }
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.category-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.cat-pricing { background: var(--cat-pricing); }
+.cat-sales { background: var(--cat-sales); }
+.cat-traffic { background: var(--cat-traffic); }
+.cat-mindset { background: var(--cat-mindset); }
+.cat-ops { background: var(--cat-ops); }
+.cat-brand { background: var(--cat-brand); }
+
+.category-name {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--text-sub);
+  text-transform: uppercase;
+}
+
+.qa-id {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.question {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+}
+
+.toggle-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  margin-top: 4px;
+  transition: transform 0.2s;
+}
+
+.card.open .toggle-icon { transform: rotate(180deg); }
+
+.card-body {
+  display: none;
+  padding: 0 24px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.card.open .card-body {
+  display: block;
+  padding-top: 24px;
+}
+
+.section { margin-bottom: 24px; }
+.section:last-child { margin-bottom: 0; }
+
+.section-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.section-content {
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--text);
+  white-space: pre-wrap;
+}
+
+.conclusion {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 16px 20px;
+  background: #f5f3ee;
+  border-left: 3px solid var(--accent);
+  margin-bottom: 24px;
+  line-height: 1.7;
+}
+
+.pitfall {
+  padding: 14px 16px;
+  background: #faf7f3;
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--text-sub);
+  line-height: 1.75;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tag {
+  font-size: 11px;
+  padding: 3px 8px;
+  background: #f0ede7;
+  color: var(--text-sub);
+  border-radius: 3px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.source-info {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px dashed var(--border);
+}
+
+.related-section {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--border);
+}
+
+.related-header {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.related-item {
+  padding: 10px 14px;
+  margin-bottom: 6px;
+  background: #faf9f7;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-sub);
+  transition: background 0.15s;
+}
+
+.related-item:hover {
+  background: #f0ede7;
+  color: var(--text);
+}
+
+.related-item-id {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-right: 8px;
+}
+
+.no-results {
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.no-results-mark {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 24px;
+  color: var(--border);
+  margin-bottom: 12px;
+  letter-spacing: 0.2em;
+}
+
+.footer {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+}
+
+@media (max-width: 640px) {
+  .container { padding: 32px 16px 60px; }
+  .title { font-size: 24px; }
+  .card-header { padding: 16px 18px; }
+  .card-body { padding: 0 18px 20px; }
+  .card.open .card-body { padding-top: 20px; }
+  .question { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <div class="brand-mark">BRIGHT UP · KNOWLEDGE BASE</div>
+    <h1 class="title">Q&Aアーカイブ</h1>
+    <p class="subtitle">過去の受講生の質問とはなからの回答をまとめた検索可能なナレッジベース</p>
+  </header>
+
+  <div class="search-box">
+    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="7"/>
+      <line x1="20" y1="20" x2="16.65" y2="16.65"/>
+    </svg>
+    <input type="text" class="search-input" id="searchInput" placeholder="キーワードで検索(例: 値上げ、販売会、広告)">
+  </div>
+
+  <div class="filter-row" id="filterRow"></div>
+
+  <div class="results-meta" id="resultsMeta">19 ENTRIES</div>
+
+  <div id="cardContainer"></div>
+
+  <footer class="footer">BRIGHT UP · UPDATED 2026.04</footer>
+</div>
+
+<script>
+const QA_DATA = [
+  { id:'QA-001', question:'値段を下げて売るべきですか？', category:'価格設定', subtags:['値下げ'], cohort:'全期共通', source:'ライブQ&A', reference:'質問回答ライブ｜ハンドメイド販売のよくある悩みQ&A',
+    conclusion:'下げない。値下げは同じ価格で買ってくれた既存客への失礼にあたる。',
+    reason:'「今の価格に見合わない」と感じるなら、価格に合わせに行くのは写真・梱包・ショップ構築など商品周辺の質を上げること。高くて買えない人に無理に売る必要はなく、その価格で喜んで欲しいと思ってくれる人に売った方が双方にとって幸せ。',
+    steps:'①値下げ検討ではなく、写真・梱包・ショップ構築を見直す\n②自分より、入れた人（既存購入者）を喜ばせることに集中\n③それでも手に入らない人には「今のあなたの価格帯ではない」と割り切る\n④値段に合わせに行くのは見せ方で、価格そのものではない',
+    pitfall:'「買ってくれる人を逃したくない」と価格で媚びに行くと、価値を感じてくれる層が離れる。' },
+  { id:'QA-003', question:'価格設定で意識すべきことは？', category:'価格設定', subtags:['値上げ'], cohort:'全期共通', source:'RMCサロン', reference:'2025年最後の添削会',
+    conclusion:'「毎回作っても嬉しい価格」で最初から設定する。',
+    reason:'価格を上げる前の大前提として、「作る度にため息が出る価格」で売らないこと。自分が気持ちよく作れる価格が最低ライン。ここが崩れると、いくら売れても疲弊する。',
+    steps:'①「この価格で毎回作っても嬉しいか」で設定\n②粗利率60%を下回るなら見直し対象\n③高単価商品（圧倒的な満足を提供）と手に入れやすい商品を並行展開\n④値上げは「商品周辺（写真・世界観）」を先に上げる\n⑤上げても買われる＝価値を理解している層がついている証拠',
+    pitfall:'価格を決めるのは「原価×倍率」の機械的計算ではない。自分の労力・時間・心の疲弊度を含めて設計する。' },
+  { id:'QA-004', question:'常時オープンと販売会、どっちがいい？', category:'販売会設計', subtags:['販売会'], cohort:'全期共通', source:'ライブQ&A', reference:'質問回答ライブ｜ハンドメイド販売のよくある悩みQ&A',
+    conclusion:'圧倒的に販売会。期待値を高めて限定期間で売る方が買われる。',
+    reason:'商品を見て欲しくなるまで時間がかかる（認知→検討→欲求→購入）。販売期間を限定することで「早く買わないと」という焦りが生まれる。常時オープンはお客様の期待値を高めにくい。',
+    steps:'①月1回などのリズムで販売会を固定\n②販売会前に期待値を高める発信（世界観・制作背景）\n③販売会終了後は「買っとけばよかった」と思わせるコンテンツを出す\n④これを繰り返すことで次回以降の購入率が上がる\n⑤メイン商品を毎回1つ決めて8割の投稿をそれに絞る',
+    pitfall:'販売会後の「後悔させるフェーズ」を省略すると、教育が浅くなり次回購入に繋がらない。' },
+  { id:'QA-005', question:'ターゲット違いの商品、お店はまとめていい？', category:'販売会設計', subtags:['販売会'], cohort:'全期共通', source:'ライブQ&A', reference:'質問回答ライブ｜ハンドメイド販売のよくある悩みQ&A',
+    conclusion:'ターゲットが同じならまとめる、違うなら分ける。メイン商品は必ず1つに絞る。',
+    reason:'ターゲットの違う商品を同じ店に並べると、お客様は選べなくなる。人間は選ぶのが苦手な生き物。カラフル系とモノトーン系のようにターゲットが違う場合は別店舗にした方がブランドも明確。',
+    steps:'①全商品のターゲット像を言語化\n②ターゲットが重なるものはまとめて1店舗\n③ターゲットが違うものは別ブランド・別店舗\n④毎回の販売会で「メイン商品」を1つ決める\n⑤8割の投稿をそのメイン商品に絞る',
+    pitfall:'「全部見せたい」と欲張ると、選択肢が多すぎて結局どれも買われない。メインを1つに絞ることで購入への導線が明確になる。' },
+  { id:'QA-006', question:'受注制と先作り、どっちがいい？', category:'販売会設計', subtags:['販売会'], cohort:'全期共通', source:'ライブQ&A', reference:'質問回答ライブ｜ハンドメイド販売のよくある悩みQ&A',
+    conclusion:'プレッシャーに弱いなら先作り。材料が翌日届くなら受注制も可。どちらでも個数限定は出す方がいい。',
+    reason:'受注制はプレッシャーとの戦い。納期遅れが許されない商売になる。先作りなら完成品を見せて売れる安心感がある。ただし、どちらを選んでも「個数限定」の数字を出せる人は出す方が購買心理に効く。',
+    steps:'①自分のプレッシャー耐性を見極める\n②材料調達の速さ（Amazon即納など）で受注可否を判断\n③先作りを選ぶなら在庫リスクは覚悟\n④受注制を選ぶなら納期マージンを必ず設計\n⑤どちらでも個数限定を出せるなら出す',
+    pitfall:'受注制を選んだ人が納期に追われ、発信が止まるケースが多い。自分のメンタル・生活リズムを最優先に判断。' },
+  { id:'QA-007', question:'フォロワーが増えません。', category:'集客', subtags:['フォロワー','リール'], cohort:'全期共通', source:'ライブQ&A', reference:'質問回答ライブ｜ハンドメイド販売のよくある悩みQ&A／3/17 5期生集団コンサル②／リールと広告',
+    conclusion:'フィード投稿だけでは増えない。リール投稿をメインに切り替える。',
+    reason:'フィードはフォロワー外に届きにくい。リールはアルゴリズム上フォロワー外に届く仕組みなのでフォロワー増に直結。ただしリール1本で購入には繋がらない──リールの役割は「認知と興味関心」。',
+    steps:'①リール投稿をメインに切り替える\n②冒頭0.6秒でカット切り替え（離脱防止）\n③映像と言葉を必ず一致させる\n④引き→超アップなど画角の距離差を大きくつける\n⑤伸びたリールは画面録画して再利用（いつまで使っても大丈夫）',
+    pitfall:'リールは「参考にされるために出している」ぐらいの意識でOK。お客様は広告で来ると割り切ると気が楽になる。リールの伸びに一喜一憂しない。' },
+  { id:'QA-008', question:'認知リールと購入リール、どう使い分ける？', category:'集客', subtags:['リール','広告'], cohort:'全期共通', source:'勉強会', reference:'認知リールと購入リールの違い／リールと広告',
+    conclusion:'目的を1つに絞る。混ぜるな危険。認知リールは伸ばす、購入リールは売る。',
+    reason:'認知リール＝新規に見てもらう／感情を動かす冒頭フック／情報の正確さより面白さ／広告NG。購入リール＝欲しいと思わせる／伸びなくてOK／「未来→問題解決→商品」構成／広告はこちらに。欲張って混ぜると両方中途半端。',
+    steps:'①販売会直後〜1週間：認知リール多め（集客）\n②販売会1週間前：お客様温度チェック\n③販売会直前：購入リール＋広告＋ライブ\n④広告用リールは1販売会に4本用意\n⑤効果の良かったものにがっつり予算を寄せる',
+    pitfall:'伸びたリールと売るリールは別物。「1回しか言ってないことは誰も聞いていない」ので全媒体で同じことを連呼する。' },
+  { id:'QA-009', question:'Instagram広告、いくらから始めればいい？', category:'集客', subtags:['広告'], cohort:'5期', source:'勉強会', reference:'3/22 広告勉強会',
+    conclusion:'1日300〜500円から。「お金を使ってお金を稼ぐ」＋「時間を買う」感覚を育てる。',
+    reason:'広告の2つの目的は①売上を上げる②自分の時間を買う。制作キャパがカツカツの時こそ広告で集客を任せる。失敗は「損失」ではなく「データ（資産）」。',
+    steps:'①1日500円で24時間〜3日まわす\n②アクセス単価20円以下＋フォロー率10%以上なら継続\n③変数は1つだけ変えてABテスト\n④基本はプロフィールに飛ばす（機能性商品のみサイト直送）\n⑤月1,000円の広告で売り切れ状態なら止めてOK',
+    pitfall:'広告費を増やしても売上は比例しない。値段を上げたり店の雰囲気を変えた瞬間に効率は激減することがある。数字を取らずに感覚で判断するのが最大の失敗。' },
+  { id:'QA-010', question:'モニター募集しても購入に繋がりません。', category:'集客', subtags:['フォロワー'], cohort:'全期共通', source:'ライブQ&A', reference:'質問回答ライブ｜ハンドメイド販売のよくある悩みQ&A',
+    conclusion:'無料目当て層が集まっている可能性大。一度停止してリセット。',
+    reason:'モニターに集まる人の多くは「無料で試したい」層で、その後の購入には繋がらない。この層が固まるとアカウント全体の購入率が下がる。',
+    steps:'①モニター募集と常時オープンを一旦停止\n②1ヶ月ほど期間を空けてリセット\n③年末セール等で少し下げてテスト販売\n④動かないなら集客の方向性自体を見直す\n⑤リール・広告を見直して「買う気のある層」を集め直す',
+    pitfall:'値段を下げても動かない＝集客の方向性が間違っている。無料で試した人と有料で買う人は別の層と理解する。' },
+  { id:'QA-011', question:'モチベーションに波があって継続できません。', category:'マインド', subtags:['モチベーション'], cohort:'全期共通', source:'勉強会', reference:'戦略的思考を鍛える5日間 Day1',
+    conclusion:'「感情→行動→結果」ではなく「目標→行動→結果」に切り替える。',
+    reason:'成果が出ない人は「やる気が出たら頑張る」パターン。やる気がなくなった瞬間に止まる。成果が出る人はモチベーションに頼らず、目標から逆算して淡々とこなす。全ての出来事を「データ」として捉えられるかが分岐点。',
+    steps:'①数字の目標ではなく「叶えたい未来」を言語化\n②現状とゴールの距離を把握\n③優先順位を整理し最短ルートを選ぶ\n④モチベーションの有無に関わらず行動する習慣を作る\n⑤リールが伸びなくても「次はどうしよう」で処理する',
+    pitfall:'夢を夢で終わらせないこと。考え方が変われば選択が変わり、行動が変わり、結果が変わる。' },
+  { id:'QA-012', question:'商売マインドが自分にはない気がします。', category:'マインド', subtags:[], cohort:'全期共通', source:'勉強会', reference:'商売マインドの育て方',
+    conclusion:'商売は金儲けではなく「誰かの困り事を助けて感謝されること」。必要なのは利他的精神＋責任感。',
+    reason:'「自分が幸せにできる人だけ幸せにすればいい」は自己満で商売に向かない。自分ではなく商品への自信が大事。ミスしても自分で拭う責任感、「これやっておきましょうか」と言える人が商売に向く。',
+    steps:'①「どうしたら喜ばせられるか」を常に考える習慣（梱包・開封体験から）\n②売れているお店のストーリーズを監視（通知ON）\n③流行のサービスのビジネスモデルを研究\n④できることを全て書き出して潰していく\n⑤人柄がすべての商売の土台だと理解する',
+    pitfall:'「楽をしたくて起業」「対価がないとやりたくない」は商売マインドがない状態。人のために頑張る状況を作ると、逆に自分が一番頑張れる。' },
+  { id:'QA-013', question:'他の作家と比べて落ち込んでしまいます。', category:'マインド', subtags:['比較','モチベーション'], cohort:'全期共通', source:'勉強会', reference:'戦略的思考を鍛える5日間 Day1',
+    conclusion:'全ての出来事をデータとして捉える。落ち込まない、喜びすぎない。',
+    reason:'人生は出来事ではなく、解釈と行動で決まる。戦略的思考がある人は、リールが伸びなかった時も「この作り方は伸びないんだ。次はどうしよう」と考える。自分の人生を自分でコントロールできる強さを持つ。',
+    steps:'①他作家のアカウントをミュートする週間を作る\n②自分の3ヶ月前のストーリーズを見返して成長を確認\n③月1回「できたことリスト」を10個書く\n④比較対象を「過去の自分」だけにする\n⑤SNSを見る時間を決める（朝30分・夜30分など）',
+    pitfall:'戦略的思考を身につけても楽になるわけではない。お客様のために行動し続けることが苦しくなる時もある。自分の感情を優先しているだけでは趣味で終わる。' },
+  { id:'QA-014', question:'目標が漠然としていて行動に繋がりません。', category:'マインド', subtags:[], cohort:'全期共通', source:'勉強会', reference:'戦略的思考を鍛える5日間 Day1',
+    conclusion:'数字の目標ではなく、売上の先にある「夢・未来」を目的にする。',
+    reason:'女性は数字だけでは達成したい欲求が続かない。イメージできる未来が必要。目的があり→現状があり→優先順位を整理→最短ルートを選ぶ、の3ステップで考え方の癖をつける。',
+    steps:'①ハンドメイドで叶えたい未来を具体的に言語化（生活の様子・環境・人間関係まで）\n②現状とゴールの距離を数字と感覚の両方で把握\n③打つ手を全て書き出す\n④優先順位をつけ、最短ルートを選ぶ\n⑤モチベーションに頼らず淡々とこなす',
+    pitfall:'売上金額だけを目標にすると、達成しても空虚感が残る。夢を夢で終わらせないために、現実的な目的を設計する。' },
+  { id:'QA-015', question:'制作が忙しくて発信ができません。', category:'オペレーション', subtags:['外注','広告'], cohort:'5期', source:'集団コンサル', reference:'3/17 5期生集団コンサル②／3/22 広告勉強会',
+    conclusion:'「広告に手を動かさせる」発想＋部分外注。全部自分でやろうとしない。',
+    reason:'制作で手一杯になってSNSが止まると、次の販売会で集客できない悪循環。広告を使えば投稿の手間を減らせる。広告の目的の1つは「自分の時間を買うこと」。',
+    steps:'①広告でリールを回すことで投稿の手間を減らす\n②カスタマー対応と制作を分ける（まずここから）\n③データ収集（ストーリーズ数値・フォロワー数）を外注\n④動画編集のみ・投稿ボタン押すだけ・世界観リールのみ等の部分外注\n⑤月商100〜200万を超えたら本格外注化',
+    pitfall:'「自分でやった方が速い」と全て抱えると発信が止まる。完璧主義より「とりあえず手放す」を優先する。' },
+  { id:'QA-016', question:'SNS運用を外注したいです。', category:'オペレーション', subtags:['外注'], cohort:'全期共通', source:'ライブQ&A', reference:'認知リールと購入リールの違い／質問回答ライブ',
+    conclusion:'戦略部分は外注できない。作業部分だけを切り出して部分外注にする。',
+    reason:'SNSの戦略・思考部分はルール化しにくく、全外注は難しい（代行業者は正社員より高いケースも）。ただし作業部分（動画編集・投稿作業・画像作成）は明確に切り出せる。',
+    steps:'①動画編集のみ（素材・文章はこちらで用意）\n②世界観リールのみ（ブランディング動画の編集）\n③投稿ボタンを押すだけ（キャプション・音楽設定込みで渡す／dolloi・mypickで実施中）\n④フィード投稿画像の作成のみ\n⑤戦略・数字判断・次の一手は自分で持つ',
+    pitfall:'SNS運用代行をまるごと依頼しても結果が出ないことが多い。自分の頭（戦略）＋他人の手（作業）の分業設計が正解。' },
+  { id:'QA-017', question:'梱包作業に時間がかかりすぎます。', category:'オペレーション', subtags:['外注'], cohort:'5期', source:'集団コンサル', reference:'3/17 5期生集団コンサル②／商売マインドの育て方',
+    conclusion:'時間単価で外注判断。カスタマー対応と制作を分けるだけでもメンタルが楽になる。',
+    reason:'月商30万円を超えたら梱包・発送は外注の方が利益率が上がる。月商100〜200万の売上になったら本格外注化。スタッフを幸せにする→スタッフがお客様を幸せにする仕組みを作る段階。',
+    steps:'①月の粗利÷稼働時間で自分の時間単価を算出\n②梱包1件あたりの時間×件数を算出\n③時間単価×梱包時間＞外注費なら即外注\n④最初は家族・友人に時給1,500〜2,000円で依頼\n⑤BASEの外部倉庫サービスも検討(月商50万以上推奨)',
+    pitfall:'「任せるのが不安」で抱え込むと、自分にしかできないこと（発信・戦略）に時間が回らない。' },
+  { id:'QA-018', question:'自分らしさ・世界観が出せません。', category:'ブランディング', subtags:['世界観'], cohort:'全期共通', source:'ライブQ&A', reference:'質問回答ライブ｜ハンドメイド販売のよくある悩みQ&A',
+    conclusion:'最初は全員真似から。100を見て自分の1が生まれるつもりで。',
+    reason:'誰でもゼロから「自分らしさ」は生み出せない。たくさんの人のアカウントを見て「この人らしさはここにある」と言語化し続けることで、結果として自分らしさが勝手に出てくる。まずはブランドのコンセプトの言語化から。',
+    steps:'①たくさんのお手本アカウントを見て「らしさ」を言語化\n②ピンタレストで「自分が惹かれる正解」を集める\n③ChatGPTに写真を見せて「この雰囲気のタイトルは？」と問う\n④自分の言葉・性格をChatGPTに学習させて壁打ち\n⑤ブランドのコンセプトを明確にする',
+    pitfall:'「自分が考えたものじゃないとダメ」というこだわりは捨てる。主観を入れすぎると客観的に見れなくなる。' },
+  { id:'QA-019', question:'自分がアカウントに出るべきでしょうか？', category:'ブランディング', subtags:['顔出し'], cohort:'5期', source:'ライブQ&A', reference:'質問回答ライブ／3/17 5期生集団コンサル②',
+    conclusion:'ブランドの世界観に合っているなら出る。合っていないなら出なくていい。',
+    reason:'自分を出すか出さないかは「好き嫌い」ではなくブランド設計の判断。ただし出さない場合は、別の手段（キャプション・ストーリーズ・梱包・作り手の手元動画など）で人間味を補完する努力が必要。',
+    steps:'①ブランドの世界観を言語化する\n②その世界観に作り手の顔が合うかを客観的に判断\n③出すなら冒頭キャッチフレーズを入れる（「月○個しか作れない○○作家の○○です」）\n④出さないなら手元動画・制作風景・開封動画で人間味\n⑤販売会1週間前からは自分の声のアフレコに切り替え（AI音声は集客フェーズのみ）',
+    pitfall:'「顔出ししたくないから見せない」ではなく、「ブランド戦略として出さない」という意思決定にする。' },
+  { id:'QA-020', question:'商品に深み・ストーリーを持たせたい。', category:'ブランディング', subtags:['ストーリー','世界観'], cohort:'4期', source:'RMCサロン', reference:'2/24 添削会',
+    conclusion:'画面越しは対面の何倍も軽く見える。だから演出力はめちゃくちゃ大げさにする。',
+    reason:'画面越しで超親友からの言葉は、対面の全く知らぬ人から言われる以下に感じる。つまり演出力を上げれば上げるほどちょうどいい。「ただのアクセサリー」から「○○さんから買うアクセサリー」に変えるには、商品に言い伝え・物語・独自のワードを添える。',
+    steps:'①商品に込めたこだわり・制作背景・独自の解釈を文章化\n②香水屋ジョーマロンのコピーを研究（「塩風の匂い」のような一文）\n③「綺麗」というビジュアルだけでなく「尊さ」「誕生までの物語」を添える\n④ストーリーズに作り手の姿・使っているおしゃれな小物を混ぜる\n⑤2周年等のイベントは「感動系リール3本重ね」（正面で語る／過去を振り返る／未来を語る）',
+    pitfall:'「控えめに伝える」は対面では美徳だが、SNSでは存在しないのと同じ。画面越しは軽く見える前提で発信量・熱量を設計する。' }
+];
+
+const CATEGORY_CLASS = {
+  '価格設定':'cat-pricing',
+  '販売会設計':'cat-sales',
+  '集客':'cat-traffic',
+  'マインド':'cat-mindset',
+  'オペレーション':'cat-ops',
+  'ブランディング':'cat-brand'
+};
+
+const CATEGORIES = ['すべて','価格設定','販売会設計','集客','マインド','オペレーション','ブランディング'];
+
+let currentCategory = 'すべて';
+let currentSearch = '';
+
+function renderFilters() {
+  const row = document.getElementById('filterRow');
+  row.innerHTML = CATEGORIES.map(c =>
+    `<button class="filter-chip ${c === currentCategory ? 'active':''}" data-cat="${c}">${c}</button>`
+  ).join('');
+  row.querySelectorAll('.filter-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentCategory = btn.dataset.cat;
+      renderFilters();
+      renderCards();
+    });
+  });
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderCards() {
+  const container = document.getElementById('cardContainer');
+  const meta = document.getElementById('resultsMeta');
+
+  const filtered = QA_DATA.filter(qa => {
+    const matchCat = currentCategory === 'すべて' || qa.category === currentCategory;
+    const text = [qa.question, qa.conclusion, qa.reason, qa.steps, qa.pitfall, qa.category, (qa.subtags||[]).join(' '), qa.reference||''].join(' ').toLowerCase();
+    const matchSearch = !currentSearch || text.includes(currentSearch.toLowerCase());
+    return matchCat && matchSearch;
+  });
+
+  meta.textContent = `${String(filtered.length).padStart(2,'0')} ${filtered.length === 1 ? 'ENTRY' : 'ENTRIES'}`;
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="no-results">
+        <div class="no-results-mark">— NO MATCH —</div>
+        <div>該当するQ&Aが見つかりませんでした。</div>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(qa => renderCard(qa)).join('');
+
+  container.querySelectorAll('.card-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const card = header.closest('.card');
+      card.classList.toggle('open');
+    });
+  });
+
+  container.querySelectorAll('.related-item').forEach(item => {
+    item.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const targetId = item.dataset.targetId;
+      currentCategory = 'すべて';
+      currentSearch = '';
+      document.getElementById('searchInput').value = '';
+      renderFilters();
+      renderCards();
+      setTimeout(() => {
+        const targetCard = document.querySelector(`[data-qa-id="${targetId}"]`);
+        if (targetCard) {
+          targetCard.classList.add('open');
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 100);
+    });
+  });
+}
+
+function renderCard(qa) {
+  const catClass = CATEGORY_CLASS[qa.category] || 'cat-ops';
+  const tagsHtml = (qa.subtags || []).map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join('');
+  const related = findRelated(qa);
+
+  return `
+  <div class="card" data-qa-id="${qa.id}">
+    <div class="card-header">
+      <div class="card-head-left">
+        <div class="card-meta">
+          <span class="category-dot ${catClass}"></span>
+          <span class="category-name">${escapeHtml(qa.category)}</span>
+          <span class="qa-id">${qa.id}</span>
+        </div>
+        <div class="question">${escapeHtml(qa.question)}</div>
+      </div>
+      <svg class="toggle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </div>
+    <div class="card-body">
+      <div class="conclusion">${escapeHtml(qa.conclusion)}</div>
+
+      <div class="section">
+        <div class="section-label">理由</div>
+        <div class="section-content">${escapeHtml(qa.reason)}</div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">具体ステップ</div>
+        <div class="section-content">${escapeHtml(qa.steps)}</div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">つまずきポイント</div>
+        <div class="pitfall">${escapeHtml(qa.pitfall)}</div>
+      </div>
+
+      ${tagsHtml ? `<div class="section"><div class="section-label">タグ</div><div class="tag-row">${tagsHtml}</div></div>` : ''}
+
+      <div class="source-info">
+        <span>${escapeHtml(qa.cohort)}</span>
+        <span>${escapeHtml(qa.source)}</span>
+        ${qa.reference ? `<span>出典: ${escapeHtml(qa.reference)}</span>` : ''}
+      </div>
+
+      ${related.length > 0 ? `
+        <div class="related-section">
+          <div class="related-header">関連するQ&A</div>
+          ${related.map(r => `
+            <div class="related-item" data-target-id="${r.id}">
+              <span class="related-item-id">${r.id}</span>${escapeHtml(r.question)}
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+    </div>
+  </div>`;
+}
+
+function findRelated(qa) {
+  const others = QA_DATA.filter(o => o.id !== qa.id);
+  const scored = others.map(o => {
+    let score = 0;
+    if (o.category === qa.category) score += 3;
+    const tagOverlap = (qa.subtags || []).filter(t => (o.subtags || []).includes(t)).length;
+    score += tagOverlap * 2;
+    return { qa: o, score };
+  }).filter(s => s.score > 0);
+
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, 3).map(s => s.qa);
+}
+
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  currentSearch = e.target.value.trim();
+  renderCards();
+});
+
+renderFilters();
+renderCards();
+</script>
+</body>
+</html>
